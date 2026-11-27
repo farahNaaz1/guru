@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-ivory: #F2EFE8;
+  --color-off-white: #FAF8F3;
+  --color-charcoal: #242321;
+  --color-muted-grey: #85817A;
+  --color-burgundy: #702D36;
+  --color-antique-gold: #B59A69;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: hidden;
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+}
+
+::selection {
+  background-color: var(--color-burgundy);
+  color: var(--color-off-white);
+}
+
+/* Typography Utilities */
+.serif-heading {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: -0.025em;
+  line-height: 0.95;
+}
+
+/* Hairline border */
+.hairline {
+  border: 1px solid rgba(36, 35, 33, 0.12);
+}
+
+.hairline-gold {
+  border: 1px solid rgba(181, 154, 105, 0.35);
+}
+
+@layer components {
+  /* Bento & Content Card */
+  .card {
+    background-color: var(--color-off-white);
+    border-radius: 28px;
+    border: 1px solid rgba(36, 35, 33, 0.12);
+    box-shadow: 0 10px 40px -20px rgba(36, 35, 33, 0.25);
+    transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @media (min-width: 768px) {
+    .card {
+      border-radius: 36px;
+    }
+  }
+
+  .card:hover {
+    box-shadow: 0 20px 48px -20px rgba(36, 35, 33, 0.35);
+  }
+
+  .card-dark {
+    background-color: var(--color-charcoal) !important;
+    color: var(--color-off-white) !important;
+    border-color: rgba(181, 154, 105, 0.35) !important;
+  }
+}
+
+/* Animated Gold Underline */
+.link-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-antique-gold);
+  transform: scaleX(0);
+  transform-origin: bottom left;
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.link-underline:hover::after,
+.link-underline.active::after {
+  transform: scaleX(1);
+}
+
+/* Faint Chessboard Grid Pattern */
+.bg-chess-pattern {
+  background-image: 
+    linear-gradient(to right, rgba(36, 35, 33, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(36, 35, 33, 0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Reduced Motion Safety */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
