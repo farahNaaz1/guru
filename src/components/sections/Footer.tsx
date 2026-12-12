@@ -1,8 +1,12 @@
 import React from 'react';
-import { Instagram, Linkedin, Facebook, ArrowUp } from 'lucide-react';
+import { Instagram, Linkedin, Facebook, ArrowUp, Lock } from 'lucide-react';
 import { content } from '../../data/content';
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+  onOpenAdmin?: () => void;
+}
+
+export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
   const currentYear = new Date().getFullYear();
 
   const scrollToTop = () => {
@@ -41,7 +45,10 @@ export const Footer: React.FC = () => {
               Professional Journey
             </a>
             <a href="#book" className="text-xs text-[#FAF8F3]/80 hover:text-[#FAF8F3] link-underline w-fit">
-              Debut Novel
+              Published Works
+            </a>
+            <a href="#articles" className="text-xs text-[#FAF8F3]/80 hover:text-[#FAF8F3] link-underline w-fit">
+              Blogs &amp; Articles
             </a>
             <a href="#mind" className="text-xs text-[#FAF8F3]/80 hover:text-[#FAF8F3] link-underline w-fit">
               The Mind Behind the Moves
@@ -97,14 +104,27 @@ export const Footer: React.FC = () => {
             &copy; {currentYear} {content.name}. All rights reserved.
           </p>
 
-          <button
-            onClick={scrollToTop}
-            className="flex items-center gap-2 hover:text-[#FAF8F3] transition-colors"
-            aria-label="Scroll to top of page"
-          >
-            <span>Back to top</span>
-            <ArrowUp size={14} className="text-[#B59A69]" />
-          </button>
+          <div className="flex items-center gap-6">
+            {onOpenAdmin && (
+              <button
+                onClick={onOpenAdmin}
+                className="flex items-center gap-1.5 text-[#85817A] hover:text-[#B59A69] transition-colors cursor-pointer"
+                aria-label="Author Admin Login"
+              >
+                <Lock size={12} />
+                <span>Author Admin</span>
+              </button>
+            )}
+
+            <button
+              onClick={scrollToTop}
+              className="flex items-center gap-2 hover:text-[#FAF8F3] transition-colors cursor-pointer"
+              aria-label="Scroll to top of page"
+            >
+              <span>Back to top</span>
+              <ArrowUp size={14} className="text-[#B59A69]" />
+            </button>
+          </div>
         </div>
 
       </div>

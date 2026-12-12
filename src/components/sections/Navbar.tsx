@@ -6,6 +6,7 @@ import { FadeIn } from '../shared/FadeIn';
 const NAV_ITEMS = [
   { label: 'About', href: '#about' },
   { label: 'Books', href: '#book' },
+  { label: 'Articles', href: '#articles' },
   { label: 'Journey', href: '#journey' },
   { label: 'Mind', href: '#mind' },
   { label: 'Connect', href: '#connect' },
@@ -31,7 +32,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
 
   // IntersectionObserver for active section highlight
   useEffect(() => {
-    const sectionIds = ['about', 'book', 'journey', 'mind', 'connect'];
+    const sectionIds = ['about', 'book', 'articles', 'journey', 'mind', 'connect'];
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
