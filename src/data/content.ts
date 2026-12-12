@@ -220,7 +220,7 @@ export const content: AuthorContent = {
 
   // SEO & OpenGraph placeholders
   seo: {
-    canonicalUrl: "https://gurubakyesvara.com",
+    canonicalUrl: "https://gurubakyesvarapandiyan.in",
     ogImage: "/images/book-cover-front.jpg",
     metaDescription: "Official portfolio of Guru Bakyesvara Pandiyan—Indian author of '600 Seconds of Zugzwang', professional copywriter, and chess player & coach based in Madurai, Tamil Nadu.",
   },
