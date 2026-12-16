@@ -27,9 +27,10 @@ export default async function handler(req, res) {
       });
     }
 
-    const { password } = req.body || {};
-    if (!password || !safeEqual(password, config.adminPassword)) {
-      return res.status(401).json({ error: 'Incorrect admin password.' });
+    const { email, password } = req.body || {};
+    const normalizedEmail = String(email || '').trim().toLowerCase();
+    if (!normalizedEmail || !safeEqual(normalizedEmail, config.adminEmail) || !password || !safeEqual(password, config.adminPassword)) {
+      return res.status(401).json({ error: 'Incorrect admin email or password.' });
     }
 
     const token = signSessionToken(config.secret);

@@ -3,6 +3,7 @@ import crypto from 'node:crypto';
 const COOKIE_NAME = 'gbp_admin_session';
 
 export function getAuthConfig() {
+  const adminEmail = (process.env.ADMIN_EMAIL || 'guru200773@gmail.com').trim().toLowerCase();
   const adminPassword = process.env.ADMIN_PASSWORD || '';
   const secret = process.env.AUTH_SECRET || adminPassword;
   const githubToken = process.env.GITHUB_TOKEN || '';
@@ -10,6 +11,7 @@ export function getAuthConfig() {
     configured: Boolean(adminPassword && githubToken),
     hasPassword: Boolean(adminPassword),
     hasGitHub: Boolean(githubToken),
+    adminEmail,
     adminPassword,
     secret,
   };

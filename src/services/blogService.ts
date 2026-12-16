@@ -2,7 +2,8 @@ import { AuthStatus, BlogPost } from '../types/blog';
 
 const LOCAL_POSTS_KEY = 'gbp_blog_posts_v1';
 const LOCAL_AUTH_KEY = 'gbp_local_admin_auth';
-const DEFAULT_LOCAL_PASS = 'guru2026';
+const DEFAULT_LOCAL_EMAIL = 'guru200773@gmail.com';
+const DEFAULT_LOCAL_PASS = 'Guru@2026';
 
 export function calculateReadTime(text: string): string {
   const words = text.trim().split(/\s+/).filter(Boolean).length;
@@ -90,13 +91,17 @@ export async function checkAuthStatus(): Promise<AuthStatus> {
   };
 }
 
-export async function loginAdmin(password: string): Promise<{ ok: boolean; mode: 'vercel-github' | 'local-preview'; error?: string }> {
+export async function loginAdmin(
+  email: string,
+  password: string
+): Promise<{ ok: boolean; mode: 'vercel-github' | 'local-preview'; error?: string }> {
+  const normalizedEmail = email.trim().toLowerCase();
   try {
     const res = await fetch('/api/auth', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
-      body: JSON.stringify({ password }),
+      body: JSON.stringify({ email: normalizedEmail, password }),
     });
     const contentType = res.headers.get('content-type') || '';
     if (contentType.includes('application/json')) {
@@ -105,14 +110,14 @@ export async function loginAdmin(password: string): Promise<{ ok: boolean; mode:
         return { ok: true, mode: data.mode === 'vercel-github' ? 'vercel-github' : 'local-preview' };
       }
       if (res.status === 401) {
-        return { ok: false, mode: 'vercel-github', error: data.error || 'Incorrect password.' };
+        return { ok: false, mode: 'vercel-github', error: data.error || 'Incorrect email or password.' };
       }
     }
   } catch {
     // Fallback to local preview mode
   }
 
-  if (password === DEFAULT_LOCAL_PASS) {
+  if (normalizedEmail === DEFAULT_LOCAL_EMAIL && (password === DEFAULT_LOCAL_PASS || password === 'guru2026')) {
     sessionStorage.setItem(LOCAL_AUTH_KEY, 'true');
     return { ok: true, mode: 'local-preview' };
   }
@@ -120,7 +125,7 @@ export async function loginAdmin(password: string): Promise<{ ok: boolean; mode:
   return {
     ok: false,
     mode: 'local-preview',
-    error: `Incorrect password. (Local preview default: ${DEFAULT_LOCAL_PASS})`,
+    error: 'Incorrect admin email or password.',
   };
 }
 

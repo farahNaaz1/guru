@@ -58,6 +58,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({
   const [mode, setMode] = useState<'vercel-github' | 'local-preview'>('local-preview');
 
   // Login state
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loginError, setLoginError] = useState('');
@@ -113,7 +114,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({
     setLoginError('');
     setLoggingIn(true);
     try {
-      const res = await loginAdmin(password);
+      const res = await loginAdmin(email, password);
       if (res.ok) {
         setAuthenticated(true);
         setMode(res.mode);
@@ -370,6 +371,24 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({
           <form onSubmit={handleLogin} className="mt-6 space-y-4">
             <div>
               <label
+                htmlFor="admin-email"
+                className="block text-xs font-mono uppercase tracking-wider text-[#242321]/80 mb-2"
+              >
+                Admin Email
+              </label>
+              <input
+                id="admin-email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="guru200773@gmail.com"
+                required
+                className="w-full px-4 py-3 rounded-xl bg-[#F2EFE8] border border-[#242321]/15 focus:border-[#702D36] focus:outline-none text-sm text-[#242321]"
+              />
+            </div>
+
+            <div>
+              <label
                 htmlFor="admin-password"
                 className="block text-xs font-mono uppercase tracking-wider text-[#242321]/80 mb-2"
               >
@@ -417,11 +436,16 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({
               <span>Connected to live Vercel + GitHub publishing.</span>
             ) : (
               <span>
-                <strong>Local / Preview Mode:</strong> Default password is{' '}
+                <strong>Local / Preview Mode:</strong> Sign in with{' '}
                 <code className="px-1.5 py-0.5 rounded bg-[#242321]/5 text-[#702D36] font-mono">
-                  guru2026
+                  guru200773@gmail.com
+                </code>{' '}
+                and password{' '}
+                <code className="px-1.5 py-0.5 rounded bg-[#242321]/5 text-[#702D36] font-mono">
+                  Guru@2026
                 </code>
-                . On Vercel, set <code className="font-mono">ADMIN_PASSWORD</code> &amp;{' '}
+                . On Vercel, set <code className="font-mono">ADMIN_EMAIL</code>,{' '}
+                <code className="font-mono">ADMIN_PASSWORD</code> &amp;{' '}
                 <code className="font-mono">GITHUB_TOKEN</code> to publish globally.
               </span>
             )}
